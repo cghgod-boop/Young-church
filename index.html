@@ -567,6 +567,104 @@
     @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
 
+    /* ---------- Register (새가족 · 교인 등록) ---------- */
+    .register {
+      background:
+        radial-gradient(760px 440px at 102% 0%, rgba(201, 164, 103, .18), transparent 62%),
+        var(--paper);
+    }
+    .register-grid {
+      display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      gap: clamp(30px, 4.5vw, 64px); align-items: start;
+    }
+    .register-intro h2 { margin-bottom: 18px; }
+    .register-verse {
+      margin: 26px 0 24px; padding: 18px 22px;
+      background: var(--ivory); border-left: 2px solid var(--gold-400); border-radius: 0 14px 14px 0;
+    }
+    .register-verse blockquote { font-family: var(--serif); font-size: 1rem; line-height: 1.9; color: #2E3D59; font-weight: 500; }
+    .register-verse figcaption { margin-top: 8px; font-size: .8rem; letter-spacing: .08em; color: var(--gold-600); font-weight: 600; }
+    .register-points { display: grid; gap: 12px; }
+    .register-points li { position: relative; padding-left: 26px; font-size: .93rem; color: var(--ink-soft); line-height: 1.65; }
+    .register-points li::before {
+      content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--gold-400); box-shadow: 0 0 0 4px rgba(201, 164, 103, .16);
+    }
+
+    .register-card {
+      background: #FFFDF8; border: 1px solid var(--line); border-radius: 24px;
+      padding: clamp(24px, 3.4vw, 38px);
+      box-shadow: 0 26px 60px -40px rgba(19, 34, 63, .35);
+    }
+    .register-card .field { margin-bottom: 16px; }
+    .register-card .flabel {
+      display: block; font-size: .86rem; font-weight: 600; color: var(--navy-800);
+      margin-bottom: 7px; letter-spacing: .01em;
+    }
+    .register-card .flabel .opt { font-weight: 400; font-size: .8rem; color: var(--muted); }
+    .register-card .req { color: var(--gold-600); margin-left: 2px; }
+    .register-card input[type="text"], .register-card input[type="tel"],
+    .register-card input[type="email"], .register-card select, .register-card textarea {
+      width: 100%; font-family: var(--sans); font-size: .96rem; color: var(--ink);
+      background: var(--ivory); border: 1px solid rgba(19, 34, 63, .16); border-radius: 12px;
+      padding: 12px 15px; transition: border-color .2s, background .2s, box-shadow .2s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .register-card select {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; background-size: 15px;
+      padding-right: 40px;
+    }
+    .register-card textarea { min-height: 112px; resize: vertical; line-height: 1.7; }
+    .register-card input:focus, .register-card select:focus, .register-card textarea:focus {
+      outline: none; border-color: var(--gold-500); background: #fff;
+      box-shadow: 0 0 0 3px rgba(201, 164, 103, .18);
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .consent {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: var(--cream); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 16px; margin: 4px 0 16px; font-size: .86rem; color: var(--ink-soft); line-height: 1.65;
+      cursor: pointer;
+    }
+    .consent input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--gold-600); }
+    .consent small { display: block; margin-top: 5px; font-size: .78rem; color: var(--muted); line-height: 1.6; }
+    .register-card .btn { width: 100%; }
+    .register-card .btn[disabled] { opacity: .65; cursor: progress; }
+    .form-note { margin-top: 12px; font-size: .8rem; color: var(--muted); text-align: center; line-height: 1.6; }
+    .form-note.is-warn { color: var(--gold-600); }
+    .form-done { display: none; text-align: center; padding: 18px 4px 8px; }
+    .register-card.is-done form { display: none; }
+    .register-card.is-done .form-done { display: block; }
+    .form-done .done-icon {
+      width: 58px; height: 58px; margin: 0 auto 20px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 1.5rem; color: var(--navy-800);
+      background: rgba(201, 164, 103, .18); border: 1px solid rgba(168, 124, 63, .5);
+    }
+    .form-done h3 { font-family: var(--serif); font-size: 1.32rem; font-weight: 600; color: var(--navy-800); margin-bottom: 12px; }
+    .form-done p { font-size: .94rem; color: var(--ink-soft); line-height: 1.8; margin-bottom: 22px; }
+    @media (max-width: 900px) {
+      .register-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    /* ---------- Visitor stats (방문자 수) ---------- */
+    .footer-visits { border-top: 1px solid rgba(255, 255, 255, .08); padding: 18px 0; }
+    .visitor-stats {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px 20px; font-size: .84rem; color: rgba(217, 220, 227, .62); letter-spacing: .01em;
+    }
+    .visitor-stats .vs-item { display: inline-flex; align-items: baseline; gap: 7px; }
+    .visitor-stats .vs-label { font-size: .76rem; letter-spacing: .14em; color: var(--gold-300); font-weight: 600; }
+    .visitor-stats strong {
+      font-family: var(--serif); font-size: 1.04rem; font-weight: 600; color: #FBF6EC;
+      font-variant-numeric: tabular-nums; letter-spacing: .02em;
+    }
+    .visitor-stats strong.idle { color: rgba(217, 220, 227, .4); }
+    .visitor-stats .vs-divider { width: 1px; height: 12px; background: rgba(255, 255, 255, .18); }
+
     /* ---------- Reveal (progressive enhancement) ---------- */
     .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
     .js .reveal.visible { opacity: 1; transform: none; }
@@ -596,6 +694,7 @@
       <nav class="nav" id="primary-nav" aria-label="주요 메뉴">
         <a href="#about">교회 소개</a>
         <a href="#worship">예배 안내</a>
+        <a href="#register">새가족 등록</a>
         <a href="#media">말씀과 찬양</a>
         <a href="#gallery">교회 풍경</a>
         <a href="#location">오시는 길</a>
@@ -865,6 +964,89 @@
       </div>
     </section>
 
+    <!-- ===================== REGISTER ===================== -->
+    <section class="section register" id="register" aria-labelledby="register-title">
+      <div class="container">
+        <div class="register-grid">
+          <div class="register-intro reveal">
+            <p class="eyebrow">Register · 새가족 안내</p>
+            <h2 id="register-title">처음 오셨나요?<br>이 자리에서 함께하기를 원합니다</h2>
+            <p class="lead">어떤 모습으로 오시든 환영합니다. 아래에 이름과 연락처를 남겨 주시면 담임목사가 직접 확인하고 연락드립니다.</p>
+
+            <figure class="register-verse">
+              <blockquote>“그러므로 이제부터 너희는 외인도 아니요 나그네도 아니요 오직 성도들과 동일한 시민이요 하나님의 권속이라”</blockquote>
+              <figcaption>에베소서 2:19 · 개역개정</figcaption>
+            </figure>
+
+            <ul class="register-points">
+              <li>새가족 등록과 기존 교인 등록을 함께 받습니다.</li>
+              <li>기도제목과 심방 요청도 이곳에 남겨 주세요.</li>
+              <li>남기신 정보는 새가족 안내와 목회 돌봄에만 사용합니다.</li>
+            </ul>
+          </div>
+
+          <div class="register-card reveal" id="register-card">
+            <form id="register-form"
+                  action="https://docs.google.com/forms/d/e/1FAIpQLSfYuNfkqGQ93vgAXt8VDigebK1UTgjFk73Lw82cujXDwRMrdQ/formResponse"
+                  method="post" target="register-sink">
+              <div class="field-row">
+                <div class="field">
+                  <label class="flabel" for="reg-name">이름<span class="req">*</span></label>
+                  <input id="reg-name" name="entry.488806292" type="text" autocomplete="name" placeholder="성함" required>
+                </div>
+                <div class="field">
+                  <label class="flabel" for="reg-phone">연락처<span class="req">*</span></label>
+                  <input id="reg-phone" name="entry.1087227324" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="flabel" for="reg-kind">구분</label>
+                <select id="reg-kind" name="entry.722755767">
+                  <option value="새가족 등록">새가족 등록</option>
+                  <option value="기존 교인 등록">기존 교인 등록</option>
+                  <option value="기도·심방 요청">기도 · 심방 요청</option>
+                  <option value="기타 문의">기타 문의</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="flabel" for="reg-email">이메일 <span class="opt">(선택)</span></label>
+                <input id="reg-email" name="entry.436014311" type="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+
+              <div class="field">
+                <label class="flabel" for="reg-msg">기도제목 또는 남기실 말씀 <span class="opt">(선택)</span></label>
+                <textarea id="reg-msg" name="entry.919761449" placeholder="기도제목이나 남기고 싶으신 말씀을 자유롭게 적어 주세요."></textarea>
+              </div>
+
+              <label class="consent">
+                <input type="checkbox" name="entry.1495063641" value="동의합니다 (양산영락교회 새가족 안내와 목회 돌봄을 위해 이름·연락처를 수집·이용하는 데 동의합니다)" required>
+                <span>개인정보 수집·이용에 동의합니다<span class="req">*</span>
+                  <small>이름·연락처·(선택) 이메일·기도제목을 새가족 안내와 목회 돌봄 목적으로만 사용하며, 등록을 해지하시면 지체 없이 파기합니다.</small>
+                </span>
+              </label>
+
+              <button class="btn btn-navy" type="submit" id="register-submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="m4.5 6.5 7.5 6 7.5-6"/></svg>
+                등록 신청 보내기
+              </button>
+              <p class="form-note">보내 주신 내용은 담임목사 메일과 교회 등록 시트에 기록됩니다.</p>
+            </form>
+
+            <div class="form-done" id="register-done" role="status" aria-live="polite">
+              <div class="done-icon" aria-hidden="true">✓</div>
+              <h3>신청이 접수되었습니다</h3>
+              <p>남겨 주신 연락처로 담임목사가 확인한 뒤 연락드리겠습니다.<br>함께해 주셔서 감사합니다.</p>
+              <button class="btn btn-outline" type="button" id="register-again">다른 내용으로 다시 작성</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <iframe name="register-sink" id="register-sink" title="등록 신청 전송" aria-hidden="true" tabindex="-1"
+              style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none;left:-9999px;"></iframe>
+    </section>
+
     <!-- ===================== MEDIA ===================== -->
     <section class="section media" id="media" aria-labelledby="media-title">
       <div class="container">
@@ -1116,6 +1298,16 @@
       </div>
     </div>
 
+    <div class="footer-visits">
+      <div class="container">
+        <p class="visitor-stats" aria-label="방문자 수">
+          <span class="vs-item"><span class="vs-label">오늘 방문</span><strong id="visit-today" class="idle">—</strong><span>명</span></span>
+          <span class="vs-divider" aria-hidden="true"></span>
+          <span class="vs-item"><span class="vs-label">누적 방문</span><strong id="visit-total" class="idle">—</strong><span>명</span></span>
+        </p>
+      </div>
+    </div>
+
     <div class="footer-bottom">
       <div class="container">
         <p>© 2026 양산영락교회. All rights reserved.</p>
@@ -1198,6 +1390,123 @@
           } else {
             fallback();
           }
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    /* ---------------------------------------------------------
+       방문자 수 (오늘 · 누적)
+       - 무료 카운터 API(Abacus)로 GitHub Pages 정적 사이트에서 동작합니다.
+       - 같은 브라우저 세션에서는 1회만 카운트(hit)하고, 이후에는 조회(get)만 합니다.
+       - 날짜 기준은 한국시간(Asia/Seoul)의 YYYY-MM-DD 입니다.
+       --------------------------------------------------------- */
+    (function () {
+      var NS = 'youngnak.asia';
+      var API = 'https://abacus.jasoncameron.dev';
+      var todayEl = document.getElementById('visit-today');
+      var totalEl = document.getElementById('visit-total');
+      if (!todayEl || !totalEl) return;
+
+      function kstDate() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+          }).format(new Date());
+        } catch (e) {
+          return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        }
+      }
+
+      function load(url) {
+        if (!window.fetch) return Promise.resolve(null);
+        return fetch(url, { cache: 'no-store' }).then(function (res) {
+          if (res.ok) return res.json();
+          if (res.status === 404) return { value: 0 };
+          return null;
+        }).catch(function () { return null; });
+      }
+
+      function paint(el, value) {
+        if (!value || typeof value.value !== 'number' || !isFinite(value.value)) return;
+        el.textContent = value.value.toLocaleString('ko-KR');
+        el.classList.remove('idle');
+      }
+
+      var date = kstDate();
+      var flagKey = 'ync-visit-' + date;
+      var counted = false;
+      try { counted = sessionStorage.getItem(flagKey) === '1'; } catch (e) {}
+
+      var totalUrl = API + '/' + (counted ? 'get' : 'hit') + '/' + NS + '/visit-total';
+      var todayUrl = API + '/' + (counted ? 'get' : 'hit') + '/' + NS + '/visit-' + date;
+
+      Promise.all([load(totalUrl), load(todayUrl)]).then(function (res) {
+        if (!counted && res[0] && res[1]) {
+          try { sessionStorage.setItem(flagKey, '1'); } catch (e) {}
+        }
+        paint(totalEl, res[0]);
+        paint(todayEl, res[1]);
+      });
+    })();
+
+    /* ---------------------------------------------------------
+       새가족 · 교인 등록 신청서
+       - 구글 설문지(양산영락교회 새가족·교인 등록 신청서)의 응답 주소로 전송합니다.
+       - 접수되면 연결된 구글 시트에 한 줄씩 쌓이고, 담임목사 지메일로 알림이 갑니다.
+       --------------------------------------------------------- */
+    (function () {
+      var card = document.getElementById('register-card');
+      var form = document.getElementById('register-form');
+      var sink = document.getElementById('register-sink');
+      var btn = document.getElementById('register-submit');
+      var again = document.getElementById('register-again');
+      if (!card || !form || !sink) return;
+
+      var sent = false;
+      var timer = null;
+      var note = null;
+
+      function setNote(text, warn) {
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'form-note';
+          form.appendChild(note);
+        }
+        note.textContent = text;
+        note.className = warn ? 'form-note is-warn' : 'form-note';
+      }
+
+      sink.addEventListener('load', function () {
+        if (!sent) return;
+        sent = false;
+        clearTimeout(timer);
+        card.classList.add('is-done');
+        var top = card.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      });
+
+      form.addEventListener('submit', function () {
+        sent = true;
+        if (btn) btn.disabled = true;
+        setNote('', false);
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          sent = false;
+          if (btn) btn.disabled = false;
+          setNote('전송이 평소보다 오래 걸리고 있습니다. 이 화면이 그대로라면 교회(010-5818-9182)로 연락 주세요.', true);
+        }, 15000);
+      });
+
+      if (again) {
+        again.addEventListener('click', function () {
+          form.reset();
+          card.classList.remove('is-done');
+          if (btn) btn.disabled = false;
+          setNote('', false);
+          var top = card.getBoundingClientRect().top + window.pageYOffset - 90;
+          window.scrollTo({ top: top, behavior: 'smooth' });
         });
       }
     })();
