@@ -12,7 +12,43 @@
 | `preview-mobile.png` | 390px 너비 전체 화면 미리보기 |
 | `preview-mobile-top.png` | 390px 너비 · 첫 화면 |
 
-## `[확인 후 입력]` 항목 (총 12곳)
+## 방문자 수 · 새가족 등록 신청서 (2026-12-23 추가)
+
+### 1) 방문자 수 (오늘 · 누적)
+
+- 위치: 푸터 맨 아래 줄(`.footer-visits`), 표시는 `오늘 방문 N명 · 누적 방문 N명`.
+- 방식: 무료 카운터 API `https://abacus.jasoncameron.dev` (유지비 0원, 정적 GitHub Pages에서 그대로 동작).
+- 키: namespace `youngnak.asia`, 누적 `visit-total`, 오늘 `visit-YYYY-MM-DD`(한국시간 Asia/Seoul 기준).
+- 같은 브라우저 세션에서는 1회만 `hit`(증가)하고, 이후 새로고침에는 `get`(조회)만 합니다(`sessionStorage`).
+- API가 느리거나 실패하면 숫자 자리에 `—`가 남고 레이아웃은 그대로입니다.
+- 숫자를 0으로 되돌리려면 `youngnak.asia` namespace에 관리자 키를 만들어 `/set`으로 값을 지정하거나, index.html의 `visit-total`/`visit-` 부분을 새 키 이름으로 바꾸면 됩니다.
+
+### 2) 새가족 · 교인 등록 신청서
+
+- 위치: `#register` 섹션(상단 메뉴 “새가족 등록”에서 이동).
+- 전송처: 구글 설문지 **양산영락교회 새가족·교인 등록 신청서**
+  - 설문지 ID `1GWL_X-vm653MlfwXkLiltt4apPlRKSbRyspeHR4cHvg`
+  - 응답 주소 `https://docs.google.com/forms/d/e/1FAIpQLSfYuNfkqGQ93vgAXt8VDigebK1UTgjFk73Lw82cujXDwRMrdQ/formResponse`
+  - 사이트 폼은 이 주소로 `POST`하고, 결과는 숨은 iframe(`register-sink`)으로 받아 성공 화면을 보여 줍니다.
+- 기록: 응답이 구글 시트 **양산영락교회 새가족·교인 등록**에 한 줄씩 쌓입니다.
+  - 시트 ID `1P0KfUAU5mP62GXxNajLaFN_PeTyvFi6kL91-gSIKwH0` (탭 `설문지 응답 시트1`)
+  - https://docs.google.com/spreadsheets/d/1P0KfUAU5mP62GXxNajLaFN_PeTyvFi6kL91-gSIKwH0/edit
+- 알림: 설문지 **응답 → ⋮ → “새로운 응답에 대한 이메일 알림 받기”** 가 켜져 있어, 새 응답마다 `cghgod@gmail.com`으로 알림 메일이 옵니다.
+- 항목 ↔ entry ID (설문지 질문을 지웠다 다시 만들면 ID가 바뀌므로 확인 필요):
+
+| 항목 | entry | 비고 |
+|---|---|---|
+| 이름 | `entry.488806292` | 필수 |
+| 연락처 | `entry.1087227324` | 필수 |
+| 구분 | `entry.722755767` | `새가족 등록` / `기존 교인 등록` / `기도·심방 요청` / `기타 문의` |
+| 이메일 | `entry.436014311` | 선택 |
+| 기도제목 또는 남기실 말씀 | `entry.919761449` | 선택 |
+| 개인정보 수집·이용 동의 | `entry.1495063641` | 필수, 값은 설문지 선택지 문구와 같아야 함 |
+
+- 설문지 편집: https://docs.google.com/forms/d/1GWL_X-vm653MlfwXkLiltt4apPlRKSbRyspeHR4cHvg/edit
+- 설문지 응답자용 링크(카톡 등으로 따로 보낼 때): https://docs.google.com/forms/d/e/1FAIpQLSfYuNfkqGQ93vgAXt8VDigebK1UTgjFk73Lw82cujXDwRMrdQ/viewform
+
+## `[확인 후 입력]` 항목 (초안 당시 기준 목록)
 
 `index.html`에서 `class="tbd"` 인 `<span class="tbd">[확인 후 입력]</span>`을 확인된 값으로 바꾸면 됩니다. 각 위치에는 `<!-- [확인 후 입력] … -->` 주석이 함께 있습니다.
 
