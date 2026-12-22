@@ -294,6 +294,33 @@
       content: ""; position: absolute; inset: 10px; pointer-events: none;
       border: 1px solid rgba(201, 164, 103, .3); border-radius: 16px;
     }
+    .brand-mark-badge {
+      width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
+      background: #FFFFFF; border: 1.5px solid rgba(201, 164, 103, .55);
+      display: grid; place-items: center; padding: 4px;
+      box-shadow: 0 2px 8px rgba(19, 34, 63, .08);
+    }
+    .brand-mark-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pastor-photo-frame {
+      position: relative; width: 176px; height: 220px; margin: 0 auto 24px;
+      border-radius: 90px 90px 18px 18px; overflow: hidden;
+      border: 2px solid rgba(201, 164, 103, .65);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .55);
+      background: #1B2C4B;
+    }
+    .pastor-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block;
+    }
+    .pastor-denom {
+      position: relative; display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 16px; padding: 6px 12px 6px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(201, 164, 103, .3);
+      font-size: .78rem; color: #F4EDE0;
+    }
+    .pastor-denom img {
+      width: 22px; height: 22px; object-fit: contain; background: #fff;
+      border-radius: 50%; padding: 2px; display: block;
+    }
     .pastor-emblem {
       position: relative; width: 92px; height: 92px; margin: 0 auto 22px;
       border-radius: 50%; border: 1px solid rgba(201, 164, 103, .6);
@@ -539,15 +566,12 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="양산영락교회 홈으로">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="23" fill="#13223F"/>
-          <circle cx="24" cy="24" r="21" fill="none" stroke="#C9A467" stroke-opacity=".55" stroke-width="1"/>
-          <path d="M24 11v19M17.5 18.5h13" stroke="#D9BC89" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M9 37c4.5-4 10-6 15-6s10.5 2 15 6" fill="none" stroke="#D9BC89" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
-        </svg>
+        <span class="brand-mark-badge" aria-hidden="true">
+          <img src="assets/pck-logo.jpg" alt="">
+        </span>
         <span class="brand-text">
           <strong>양산영락교회</strong>
-          <small>YANGSAN YOUNGNAK CHURCH</small>
+          <small>대한예수교장로회(통합) · PCK</small>
         </span>
       </a>
 
@@ -681,17 +705,18 @@
       <div class="container">
         <div class="about-grid">
           <aside class="pastor-card reveal" aria-label="담임목사 소개">
-            <div class="pastor-emblem" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M24 8v26M15 17h18"/>
-                <path d="M10 38c4.5-3.6 9.2-5.4 14-5.4s9.5 1.8 14 5.4"/>
-              </svg>
+            <div class="pastor-photo-frame">
+              <img src="assets/pastor.jpg" alt="양산영락교회 최광희 담임목사">
             </div>
             <p class="pastor-quote">“하나님은 사랑이심이라”</p>
             <cite>요한일서 4:8 · 개역개정</cite>
             <div class="pastor-name">
               <span>담임목사</span>
               <strong>최광희 목사</strong>
+            </div>
+            <div class="pastor-denom">
+              <img src="assets/pck-logo.jpg" alt="대한예수교장로회(통합) 교단 마크">
+              <span>대한예수교장로회(통합)</span>
             </div>
           </aside>
 
@@ -987,15 +1012,12 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#top" aria-label="양산영락교회 홈으로">
-            <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="23" fill="#1B315A"/>
-              <circle cx="24" cy="24" r="21" fill="none" stroke="#C9A467" stroke-opacity=".6" stroke-width="1"/>
-              <path d="M24 11v19M17.5 18.5h13" stroke="#D9BC89" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M9 37c4.5-4 10-6 15-6s10.5 2 15 6" fill="none" stroke="#D9BC89" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
-            </svg>
+            <span class="brand-mark-badge" aria-hidden="true">
+              <img src="assets/pck-logo.jpg" alt="">
+            </span>
             <span class="brand-text">
               <strong>양산영락교회</strong>
-              <small>YANGSAN YOUNGNAK CHURCH</small>
+              <small>대한예수교장로회(통합) · PCK</small>
             </span>
           </a>
           <p>개역개정 말씀과 개혁주의 신앙 안에서 하나님의 은혜와 사랑을 전하는 교회입니다.</p>
@@ -1014,7 +1036,7 @@
           <h4>교회 정보</h4>
           <ul>
             <li>담임목사 최광희</li>
-            <li>소속 교단 대한예수교장로회</li>
+            <li>소속 교단 대한예수교장로회(통합)</li>
             <li>설립 2011년 2월 11일 (동탄하늘교회 개척)</li>
             <!-- [확인 후 입력] 온라인 헌금 계좌 (은행·예금주·계좌번호) -->
             <li>온라인 헌금 계좌 <span class="tbd">[확인 후 입력]</span></li>
