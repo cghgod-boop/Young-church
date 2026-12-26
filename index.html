@@ -238,7 +238,7 @@
       box-shadow: 0 12px 30px -24px rgba(19, 34, 63, .4);
     }
     .photo-card img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
       transition: transform .6s ease;
     }
     .photo-card::after {
@@ -262,6 +262,7 @@
     @media (max-width: 900px) {
       .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .photo-card { aspect-ratio: 1 / 1; }
+      .photo-card img { object-position: center 34%; }
     }
     @media (max-width: 380px) {
       .photo-grid { grid-template-columns: 1fr; }
