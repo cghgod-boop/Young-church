@@ -270,7 +270,7 @@
     /* ---------- Line icon quick menu ---------- */
     .icon-menu { padding: 34px 0 30px; }
     .icon-grid {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
       border-top: 1px solid var(--line-soft);
     }
     .icon-item {
@@ -338,6 +338,38 @@
     .news-list .tag { flex: none; font-size: .78rem; color: var(--muted); white-space: nowrap; }
     .news-list .tag.time { color: var(--blue-deep); font-weight: 500; }
     @media (max-width: 900px) { .news-grid { grid-template-columns: 1fr; gap: 30px; } }
+
+    /* ---------- Bulletin (주보) ---------- */
+    .bulletin-sec { border-top: 1px solid var(--line-soft); }
+    .bulletin-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .bulletin-card {
+      display: flex; flex-direction: column; text-align: left;
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .bulletin-card:hover, .bulletin-card:focus-visible {
+      transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(44, 98, 151, .35);
+    }
+    .bulletin-thumb { position: relative; display: block; background: var(--bg-soft-2); border-bottom: 1px solid var(--line-soft); overflow: hidden; }
+    .bulletin-thumb img { width: 100%; height: auto; aspect-ratio: 2048 / 1448; object-fit: cover; transition: transform .5s ease; }
+    .bulletin-card:hover .bulletin-thumb img { transform: scale(1.02); }
+    .bulletin-zoom {
+      position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; background: rgba(19, 34, 63, .8); color: #FBF6EC;
+      font-size: .74rem; font-weight: 500; letter-spacing: .02em;
+    }
+    .bulletin-zoom svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .bulletin-cap { display: flex; flex-direction: column; gap: 5px; padding: 16px 18px 18px; }
+    .bulletin-date { font-size: .76rem; font-weight: 600; letter-spacing: .03em; color: var(--blue); }
+    .bulletin-cap strong { font-family: var(--serif); font-size: 1.04rem; font-weight: 600; color: var(--navy); line-height: 1.5; }
+    .bulletin-ref { font-size: .82rem; color: var(--muted); }
+    .bulletin-note { display: flex; gap: 9px; align-items: flex-start; margin-top: 22px; font-size: .86rem; color: var(--muted); }
+    .bulletin-note svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--blue); }
+    @media (max-width: 1040px) { .bulletin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .bulletin-grid { grid-template-columns: 1fr; gap: 14px; }
+      .bulletin-cap { padding: 14px 16px 16px; }
+    }
 
     /* ---------- About (담임목사 인사) ---------- */
     .about-grid { display: grid; grid-template-columns: minmax(260px, .66fr) minmax(0, 1.34fr); gap: clamp(30px, 4.4vw, 64px); align-items: start; }
@@ -595,6 +627,16 @@
     .giving-card h3 { font-family: var(--serif); font-size: 1.06rem; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
     .giving-card p { font-size: .9rem; color: var(--ink-soft); line-height: 1.75; }
     .giving-card p + p { margin-top: 4px; }
+    .giving-card .give-account { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-top: 2px; }
+    .give-bank { font-size: .78rem; font-weight: 600; color: var(--blue); background: var(--blue-soft); border-radius: 6px; padding: 2px 8px; letter-spacing: .02em; }
+    .give-num {
+      font-family: var(--serif); font-size: clamp(1.1rem, 1.9vw, 1.32rem); font-weight: 700;
+      color: var(--navy); letter-spacing: .02em; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .give-holder { font-size: .85rem; color: var(--muted); }
+    .giving-card p.give-actions { margin-top: 12px; }
+    .giving-card .copy-btn { background: #fff; }
     @media (max-width: 760px) { .giving-grid { grid-template-columns: 1fr; } }
 
     /* ---------- Gallery ---------- */
@@ -700,7 +742,7 @@
       border-top: 1px solid rgba(201, 164, 103, .28);
       box-shadow: 0 -10px 26px -18px rgba(0, 0, 0, .6);
     }
-    .quickbar-inner { height: 100%; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 860px; margin-inline: auto; }
+    .quickbar-inner { height: 100%; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 960px; margin-inline: auto; }
     .quickbar a {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       color: rgba(246, 239, 226, .82); font-size: .74rem; letter-spacing: .01em;
@@ -716,6 +758,62 @@
       .quickbar a svg { width: 18px; height: 18px; }
     }
     @media (max-width: 900px) { :root { --bar-h: 58px; } .quickbar a { font-size: .7rem; } }
+
+    /* ---------- 주보 크게 보기 (라이트박스) ---------- */
+    body.bm-open { overflow: hidden; }
+    .bulletin-modal {
+      position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column;
+      background: rgba(9, 15, 27, .96);
+      animation: bm-fade .22s ease;
+    }
+    @keyframes bm-fade { from { opacity: 0; } to { opacity: 1; } }
+    .bulletin-modal[hidden] { display: none; }
+    .bm-bar {
+      flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top));
+      color: #F3EEE4; background: rgba(9, 15, 27, .94);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+    .bm-title { min-width: 0; font-family: var(--serif); font-size: .95rem; line-height: 1.35; }
+    .bm-title .bm-t { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bm-title small { display: block; margin-top: 2px; font-family: var(--sans); font-size: .72rem; font-weight: 500; letter-spacing: .03em; color: #D9BC89; }
+    .bm-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bm-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-width: 40px; height: 40px; padding: 0 10px; border-radius: 10px;
+      color: #F3EEE4; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18);
+      font-size: 1.12rem; line-height: 1; transition: background .2s, border-color .2s;
+    }
+    .bm-btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(217, 188, 137, .6); }
+    .bm-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bm-btn-text { font-size: .78rem; letter-spacing: .02em; }
+    .bm-body {
+      flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y; overscroll-behavior: contain;
+      padding: 14px 14px max(18px, env(safe-area-inset-bottom));
+    }
+    .bm-body img {
+      display: block; width: 100%; height: auto; margin: 0 auto;
+      border-radius: 6px; background: #fff; box-shadow: 0 24px 60px -30px #000;
+      -webkit-user-select: none; user-select: none;
+    }
+    .bm-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(9, 15, 27, .55); color: #F3EEE4; border: 1px solid rgba(255, 255, 255, .22);
+      font-size: 1.5rem; line-height: 1;
+    }
+    .bm-arrow:hover { background: rgba(255, 255, 255, .2); }
+    .bm-prev { left: 8px; }
+    .bm-next { right: 8px; }
+    @media (max-width: 760px) {
+      .bm-btn { min-width: 38px; height: 38px; padding: 0 8px; }
+      .bm-btn-text { display: none; }
+      .bm-arrow { width: 38px; height: 38px; font-size: 1.3rem; }
+      .bm-prev { left: 4px; }
+      .bm-next { right: 4px; }
+      .bm-body { padding-inline: 8px; }
+    }
 
     /* ---------- Reveal (progressive enhancement) ---------- */
     .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
@@ -747,6 +845,7 @@
         <a href="#about">교회안내</a>
         <a href="#worship">예배/찬양</a>
         <a href="#news">교회소식</a>
+        <a href="#bulletin">주보</a>
         <a href="#register">새가족 등록</a>
         <a href="#location">오시는길</a>
         <a class="nav-tel" href="tel:010-5818-9182">
@@ -856,6 +955,10 @@
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v5"/><path d="M17 12h14l6 8H11z"/><path d="M14 20v19h20V20"/><path d="M21 39V29a3 3 0 0 1 6 0v10"/><path d="M9 39h30"/></svg>
             <span>예배안내</span>
           </a>
+          <a class="icon-item" href="#bulletin">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 8h18a3 3 0 0 1 3 3v29H14a3 3 0 0 1-3-3z"/><path d="M17 15h9M17 21h9M17 27h6"/><path d="M32 31h5v9h-5"/></svg>
+            <span>주보</span>
+          </a>
           <a class="icon-item" href="#register">
             <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="17" r="6"/><path d="M8 38c0-6.1 5.4-11 12-11 2.4 0 4.6.6 6.5 1.7"/><path d="M35 25v12M29 31h12"/></svg>
             <span>새가족 등록</span>
@@ -903,8 +1006,12 @@
 
         <div class="news-grid">
           <div class="news-col reveal">
-            <h3>교회 소식 <a href="#news">전체</a></h3>
+            <h3>교회 소식 <a href="#bulletin">주보 보기</a></h3>
             <ul class="news-list">
+              <li><a href="assets/bulletin-20261225.jpg" data-bulletin="0"><span>성탄절 · 대면하시기 위해</span><span class="tag">12.25 주보</span></a></li>
+              <li><a href="assets/bulletin-20261220.jpg" data-bulletin="1"><span>대림절 넷째 주일 · 천사도 허리 굽혀 들여다보는 소망</span><span class="tag">12.20 주보</span></a></li>
+              <li><a href="assets/bulletin-20261213.jpg" data-bulletin="2"><span>대림절 셋째 주일 · 자기 때에</span><span class="tag">12.13 주보</span></a></li>
+              <li><a href="assets/bulletin-20261206.jpg" data-bulletin="3"><span>대림절 둘째 주일 · 은혜와 평강이 오늘 너희에게</span><span class="tag">12.06 주보</span></a></li>
               <li><div class="row"><span>2027년 교회 주제 · 하나님의 이끄심, 그 즐거운 여행</span><span class="tag">2027 주제</span></div></li>
               <li><div class="row"><span>2026년 12월부터 순례자신학교회와 공유교회로 함께 모입니다</span><span class="tag">공유교회</span></div></li>
               <li><div class="row"><span>대림절 넷째 주일 설교 《천사도 허리 굽혀 들여다보는 소망》</span><span class="tag">설교</span></div></li>
@@ -933,6 +1040,72 @@
             </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================== BULLETIN (주보) ===================== -->
+    <section class="section bulletin-sec" id="bulletin" aria-labelledby="bulletin-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Bulletin · 주보</p>
+          <h2 id="bulletin-title">주보</h2>
+          <p class="lead">최근 네 주의 주보입니다. 주보를 누르면 화면 가득 크게 띄워 읽으실 수 있습니다.</p>
+        </div>
+
+        <div class="bulletin-grid">
+          <a class="bulletin-card reveal" href="assets/bulletin-20261225.jpg" data-bulletin="0" aria-label="2026년 12월 25일 성탄절 주보 크게 보기">
+            <span class="bulletin-thumb">
+              <img src="assets/bulletin-20261225-thumb.jpg" alt="2026년 12월 25일 성탄절 주보" width="560" height="396" loading="lazy" decoding="async">
+              <span class="bulletin-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>크게 보기</span>
+            </span>
+            <span class="bulletin-cap">
+              <span class="bulletin-date">2026. 12. 25 · 성탄절</span>
+              <strong>대면하시기 위해</strong>
+              <span class="bulletin-ref">요한이서 1:1–13</span>
+            </span>
+          </a>
+
+          <a class="bulletin-card reveal" href="assets/bulletin-20261220.jpg" data-bulletin="1" aria-label="2026년 12월 20일 대림절 넷째 주일 주보 크게 보기">
+            <span class="bulletin-thumb">
+              <img src="assets/bulletin-20261220-thumb.jpg" alt="2026년 12월 20일 대림절 넷째 주일 주보" width="560" height="396" loading="lazy" decoding="async">
+              <span class="bulletin-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>크게 보기</span>
+            </span>
+            <span class="bulletin-cap">
+              <span class="bulletin-date">2026. 12. 20 · 대림절 넷째 주일</span>
+              <strong>천사도 허리 굽혀 들여다보는 소망</strong>
+              <span class="bulletin-ref">베드로전서 1:3–12</span>
+            </span>
+          </a>
+
+          <a class="bulletin-card reveal" href="assets/bulletin-20261213.jpg" data-bulletin="2" aria-label="2026년 12월 13일 대림절 셋째 주일 주보 크게 보기">
+            <span class="bulletin-thumb">
+              <img src="assets/bulletin-20261213-thumb.jpg" alt="2026년 12월 13일 대림절 셋째 주일 주보" width="560" height="396" loading="lazy" decoding="async">
+              <span class="bulletin-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>크게 보기</span>
+            </span>
+            <span class="bulletin-cap">
+              <span class="bulletin-date">2026. 12. 13 · 대림절 셋째 주일</span>
+              <strong>자기 때에</strong>
+              <span class="bulletin-ref">디도서 1:1–4</span>
+            </span>
+          </a>
+
+          <a class="bulletin-card reveal" href="assets/bulletin-20261206.jpg" data-bulletin="3" aria-label="2026년 12월 6일 대림절 둘째 주일 주보 크게 보기">
+            <span class="bulletin-thumb">
+              <img src="assets/bulletin-20261206-thumb.jpg" alt="2026년 12월 6일 대림절 둘째 주일 주보" width="560" height="396" loading="lazy" decoding="async">
+              <span class="bulletin-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg>크게 보기</span>
+            </span>
+            <span class="bulletin-cap">
+              <span class="bulletin-date">2026. 12. 06 · 대림절 둘째 주일</span>
+              <strong>은혜와 평강이 오늘 너희에게</strong>
+              <span class="bulletin-ref">골로새서 1:1–8</span>
+            </span>
+          </a>
+        </div>
+
+        <p class="bulletin-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+          <span>주일예배와 절기 예배 후에 드리는 주보를 이 자리에 올립니다. 새 주보가 나오면 가장 앞에 놓입니다.</span>
+        </p>
       </div>
     </section>
 
@@ -1206,15 +1379,15 @@
           <p class="lead">유튜브 채널에서 주일 설교와 묵상 찬양, 신앙의 기초를 만나 보세요.</p>
         </div>
 
-        <!-- 확인된 최근 설교: 2026-12-20 대림절 넷째 주일 《천사도 허리 굽혀 들여다보는 소망》(베드로전서 1:3–12) -->
+        <!-- 확인된 최근 설교: 2026-12-25 성탄절 《대면하시기 위해》(요한이서 1:1–13) -->
         <article class="featured-sermon reveal">
           <div class="featured-copy">
             <span class="chip">최근 설교</span>
-            <p class="featured-date">2026년 12월 20일 · 대림절 넷째 주일</p>
-            <h3>천사도 허리 굽혀 들여다보는 소망</h3>
+            <p class="featured-date">2026년 12월 25일 · 성탄절</p>
+            <h3>대면하시기 위해</h3>
             <p class="featured-ref">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5.1 7.8 4.5 4.5 4.5v13c3.3 0 5.7.6 7.5 2 1.8-1.4 4.2-2 7.5-2v-13c-3.3 0-5.7.6-7.5 2z"/><path d="M12 6.5v13"/></svg>
-              본문 · 베드로전서 1:3–12
+              본문 · 요한이서 1:1–13
             </p>
           </div>
           <div class="featured-action">
@@ -1286,8 +1459,14 @@
             </span>
             <div>
               <h3>온라인 헌금 계좌</h3>
-              <p>교회 헌금 계좌 <span class="tbd">[확인 후 입력]</span></p>
-              <p>계좌 확인 후 이 자리에 은행·예금주·계좌번호를 안내합니다.</p>
+              <p class="give-account"><span class="give-bank">농협</span><strong class="give-num">351-0382-1042-53</strong><span class="give-holder">예금주 양산영락교회</span></p>
+              <p>주보 하단에 안내된 교회 헌금 계좌입니다.</p>
+              <p class="give-actions">
+                <button class="copy-btn" type="button" data-copy="351-0382-1042-53" data-copy-label="계좌번호가 복사되었습니다">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                  <span class="copy-label">계좌번호 복사</span>
+                </button>
+              </p>
             </div>
           </div>
           <div class="giving-card">
@@ -1367,7 +1546,7 @@
                 <p class="loc-address">경기도 오산시 한신대133번길 48-7</p>
                 <p class="loc-sub">오산 양산동 한신대 후문 앞</p>
                 <div class="loc-actions">
-                  <button class="copy-btn" type="button" data-address="경기도 오산시 한신대133번길 48-7">
+                  <button class="copy-btn" type="button" data-copy="경기도 오산시 한신대133번길 48-7" data-copy-label="주소가 복사되었습니다">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                     <span class="copy-label">주소 복사</span>
                   </button>
@@ -1464,8 +1643,7 @@
             <li>담임목사 최광희</li>
             <li>소속 교단 대한예수교장로회(통합)</li>
             <li>설립 2011년 2월 11일 (동탄하늘교회 개척)</li>
-            <!-- [확인 후 입력] 온라인 헌금 계좌 (은행·예금주·계좌번호) -->
-            <li>온라인 헌금 계좌 <span class="tbd">[확인 후 입력]</span></li>
+            <li>온라인 헌금 계좌 농협 351-0382-1042-53</li>
           </ul>
         </div>
 
@@ -1505,6 +1683,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v3"/><path d="M8 7h8l3 4H5z"/><path d="M7 11v9h10v-9"/><path d="M10.5 20v-4.5a1.5 1.5 0 0 1 3 0V20"/><path d="M4 20h16"/></svg>
         예배안내
       </a>
+      <a href="#bulletin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h9a1.6 1.6 0 0 1 1.6 1.6v13.4H8.1A1.6 1.6 0 0 1 6.5 17.9z"/><path d="M9 8h5.5M9 11.5h5.5M9 15h3.5"/></svg>
+        주보
+      </a>
       <a href="https://www.youtube.com/@eterneljoy1898" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#D9BC89" stroke="none"/></svg>
         유튜브 설교
@@ -1519,6 +1701,27 @@
       </a>
     </div>
   </nav>
+
+  <!-- ===================== 주보 크게 보기 ===================== -->
+  <div class="bulletin-modal" id="bulletin-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title" hidden>
+    <div class="bm-bar">
+      <p class="bm-title" id="bm-title"><span class="bm-t">주보</span></p>
+      <div class="bm-actions">
+        <button class="bm-btn" type="button" id="bm-zoom-out" aria-label="작게 보기">−</button>
+        <button class="bm-btn" type="button" id="bm-zoom-in" aria-label="크게 보기">+</button>
+        <a class="bm-btn" id="bm-open" href="#" target="_blank" rel="noopener" aria-label="새 탭에서 원본 크기로 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M19 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V8a1.5 1.5 0 0 1 1.5-1.5H11"/></svg>
+          <span class="bm-btn-text">새 탭</span>
+        </a>
+        <button class="bm-btn" type="button" id="bm-close" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <button class="bm-arrow bm-prev" type="button" id="bm-prev" aria-label="이전 주보">‹</button>
+    <button class="bm-arrow bm-next" type="button" id="bm-next" aria-label="다음 주보">›</button>
+    <div class="bm-body" id="bm-body">
+      <img id="bm-img" src="" alt="">
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1564,19 +1767,21 @@
         reveals.forEach(function (el) { el.classList.add('visible'); });
       }
 
-      var copyBtn = document.querySelector('.copy-btn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var text = copyBtn.getAttribute('data-address');
-          var label = copyBtn.querySelector('.copy-label');
+      var copyBtns = document.querySelectorAll('[data-copy]');
+      Array.prototype.forEach.call(copyBtns, function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          var label = btn.querySelector('.copy-label');
+          var original = label ? label.textContent : '';
+          var doneText = btn.getAttribute('data-copy-label') || '복사되었습니다';
           var timer = null;
           function done() {
-            copyBtn.classList.add('copied');
-            label.textContent = '주소가 복사되었습니다';
+            btn.classList.add('copied');
+            if (label) label.textContent = doneText;
             clearTimeout(timer);
             timer = setTimeout(function () {
-              label.textContent = '주소 복사';
-              copyBtn.classList.remove('copied');
+              if (label) label.textContent = original;
+              btn.classList.remove('copied');
             }, 1800);
           }
           function fallback() {
@@ -1595,7 +1800,7 @@
             fallback();
           }
         });
-      }
+      });
     })();
   </script>
 
@@ -1713,6 +1918,174 @@
           window.scrollTo({ top: top, behavior: 'smooth' });
         });
       }
+    })();
+  </script>
+
+  <script>
+    /* ---------------------------------------------------------
+       주보 크게 보기 (라이트박스)
+       - 주보 카드·소식 목록을 누르면 어두운 화면 위에 크게 띄웁니다.
+       - 닫기 · 새 탭에서 열기 · 이전/다음 주보
+       - 확대: ＋/− 버튼, 두 손가락 벌리기(핀치), 더블탭(더블클릭)
+       - 자바스크립트가 없으면 링크가 이미지 원본을 그대로 엽니다.
+       --------------------------------------------------------- */
+    (function () {
+      var modal = document.getElementById('bulletin-modal');
+      if (!modal) return;
+
+      var items = [
+        { src: 'assets/bulletin-20261225.jpg', date: '2026. 12. 25 · 성탄절', title: '대면하시기 위해', ref: '요한이서 1:1–13' },
+        { src: 'assets/bulletin-20261220.jpg', date: '2026. 12. 20 · 대림절 넷째 주일', title: '천사도 허리 굽혀 들여다보는 소망', ref: '베드로전서 1:3–12' },
+        { src: 'assets/bulletin-20261213.jpg', date: '2026. 12. 13 · 대림절 셋째 주일', title: '자기 때에', ref: '디도서 1:1–4' },
+        { src: 'assets/bulletin-20261206.jpg', date: '2026. 12. 06 · 대림절 둘째 주일', title: '은혜와 평강이 오늘 너희에게', ref: '골로새서 1:1–8' }
+      ];
+
+      var img = document.getElementById('bm-img');
+      var body = document.getElementById('bm-body');
+      var titleEl = document.getElementById('bm-title');
+      var openLink = document.getElementById('bm-open');
+      var closeBtn = document.getElementById('bm-close');
+      var prevBtn = document.getElementById('bm-prev');
+      var nextBtn = document.getElementById('bm-next');
+      var zoomIn = document.getElementById('bm-zoom-in');
+      var zoomOut = document.getElementById('bm-zoom-out');
+      var triggers = document.querySelectorAll('[data-bulletin]');
+      var index = 0;
+      var scale = 1;
+      var lastFocus = null;
+
+      function setScale(next, cx, cy) {
+        next = Math.min(5, Math.max(1, next));
+        if (Math.abs(next - scale) < 0.001) return;
+        var rect = body.getBoundingClientRect();
+        var ox = (cx == null ? rect.width / 2 : cx - rect.left);
+        var oy = (cy == null ? rect.height / 2 : cy - rect.top);
+        var px = ox + body.scrollLeft;
+        var py = oy + body.scrollTop;
+        var ratio = next / scale;
+        scale = next;
+        img.style.width = (scale * 100) + '%';
+        body.scrollLeft = px * ratio - ox;
+        body.scrollTop = py * ratio - oy;
+      }
+
+      function render(i) {
+        index = ((i % items.length) + items.length) % items.length;
+        var it = items[index];
+        img.src = it.src;
+        img.alt = it.date + ' 주보 · ' + it.title + ' (' + it.ref + ')';
+        titleEl.innerHTML = '<span class="bm-t"></span><small></small>';
+        titleEl.querySelector('.bm-t').textContent = it.title;
+        titleEl.querySelector('small').textContent = it.date + ' · ' + it.ref;
+        openLink.href = it.src;
+        scale = 1;
+        img.style.width = '100%';
+        body.scrollTop = 0;
+        body.scrollLeft = 0;
+      }
+
+      function open(i) {
+        lastFocus = document.activeElement;
+        render(i);
+        modal.hidden = false;
+        document.body.classList.add('bm-open');
+        try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+      }
+
+      function close() {
+        modal.hidden = true;
+        document.body.classList.remove('bm-open');
+        img.removeAttribute('src');
+        if (lastFocus && lastFocus.focus) {
+          try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+        }
+      }
+
+      Array.prototype.forEach.call(triggers, function (el) {
+        el.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+          e.preventDefault();
+          open(parseInt(el.getAttribute('data-bulletin'), 10) || 0);
+        });
+      });
+
+      closeBtn.addEventListener('click', close);
+      prevBtn.addEventListener('click', function () { render(index - 1); });
+      nextBtn.addEventListener('click', function () { render(index + 1); });
+      zoomIn.addEventListener('click', function () { setScale(scale * 1.35); });
+      zoomOut.addEventListener('click', function () { setScale(scale / 1.35); });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal || e.target === body) close();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'ArrowLeft') { render(index - 1); }
+        else if (e.key === 'ArrowRight') { render(index + 1); }
+      });
+
+      /* 키보드 초점이 열린 창 안에 머무르게 */
+      modal.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var focusables = modal.querySelectorAll('button:not([disabled]), a[href]');
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+
+      /* 두 손가락으로 벌려 확대 */
+      var pinch = null;
+      body.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 2) return;
+        var a = e.touches[0];
+        var b = e.touches[1];
+        pinch = {
+          dist: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1,
+          scale: scale
+        };
+      }, { passive: true });
+      body.addEventListener('touchmove', function (e) {
+        if (e.touches.length !== 2 || !pinch) return;
+        var a = e.touches[0];
+        var b = e.touches[1];
+        var dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        if (e.cancelable) e.preventDefault();
+        setScale(pinch.scale * (dist / pinch.dist), (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      }, { passive: false });
+      body.addEventListener('touchend', function (e) {
+        if (e.touches.length < 2) pinch = null;
+      }, { passive: true });
+
+      /* 더블탭 / 더블클릭으로 확대·원래 크기 */
+      var lastTap = 0;
+      var lastX = 0;
+      var lastY = 0;
+      body.addEventListener('touchend', function (e) {
+        if (e.touches.length || !e.changedTouches.length) return;
+        var t = e.changedTouches[0];
+        var now = Date.now();
+        if (now - lastTap < 320 && Math.abs(t.clientX - lastX) < 32 && Math.abs(t.clientY - lastY) < 32) {
+          setScale(scale > 1.05 ? 1 : 2.2, t.clientX, t.clientY);
+          lastTap = 0;
+        } else {
+          lastTap = now;
+          lastX = t.clientX;
+          lastY = t.clientY;
+        }
+      }, { passive: true });
+      img.addEventListener('dblclick', function (e) {
+        setScale(scale > 1.05 ? 1 : 2.2, e.clientX, e.clientY);
+      });
+
+      /* 트랙패드·마우스 휠(Ctrl)로 확대 */
+      body.addEventListener('wheel', function (e) {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        setScale(scale * (e.deltaY < 0 ? 1.12 : 0.9), e.clientX, e.clientY);
+      }, { passive: false });
     })();
   </script>
 </body>
