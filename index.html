@@ -196,6 +196,10 @@
     .hero { position: relative; background: #FBF7EF; }
     .hero picture { display: block; }
     .hero img { width: 100%; height: auto; }
+    /* 아주 넓은 화면에서 배너가 화면을 다 덮지 않도록 높이만 살짝 제한 (글자 영역은 그대로) */
+    @media (min-width: 1600px) {
+      .hero img { max-height: 82vh; object-fit: cover; object-position: center 44%; }
+    }
 
     /* ---------- Quick banners ---------- */
     .quick { padding: 34px 0 6px; }
