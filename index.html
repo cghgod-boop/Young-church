@@ -369,6 +369,12 @@
       .bulletin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
       .bulletin-cap { padding: 16px 18px 18px; }
     }
+    /* 두 칸 배치에서 홀수로 남는 마지막 주보는 가운데로 */
+    @media (min-width: 561px) and (max-width: 1040px) {
+      .bulletin-grid .bulletin-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px);
+      }
+    }
     @media (max-width: 560px) {
       .bulletin-grid { grid-template-columns: 1fr; gap: 14px; }
       .bulletin-cap { padding: 14px 16px 16px; }
