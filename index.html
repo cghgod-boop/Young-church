@@ -471,6 +471,15 @@
     .worship-time dt { font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: var(--muted); margin-bottom: 4px; }
     .worship-time dd { font-size: .98rem; color: var(--navy); font-weight: 500; }
     .worship-desc { margin-top: 12px; font-size: .85rem; line-height: 1.7; color: var(--ink-soft); }
+    .worship-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+      padding: 9px 16px; border-radius: 999px; background: #fff;
+      border: 1px solid rgba(19, 34, 63, .18);
+      font-size: .84rem; font-weight: 500; color: var(--navy);
+      transition: transform .22s, border-color .22s, color .22s, background .22s;
+    }
+    .worship-link:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); transform: translateY(-2px); }
+    .worship-link svg { width: 14px; height: 14px; }
     .worship-note { display: flex; gap: 9px; align-items: flex-start; margin-top: 24px; font-size: .86rem; color: var(--muted); }
     .worship-note svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--blue); }
     @media (max-width: 1040px) { .worship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -587,24 +596,26 @@
     .featured-action { border-left: 1px solid rgba(201, 164, 103, .28); padding-left: 30px; }
     .featured-action p { font-size: .92rem; line-height: 1.8; color: rgba(243, 238, 228, .78); margin-bottom: 20px; }
 
-    .channel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    /* 유튜브 채널 4개 — 데스크톱 4열, 1120px 이하 2×2, 620px 이하 1열 */
+    .channel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .channel-card {
       display: flex; flex-direction: column; background: #fff;
-      border: 1px solid var(--line); border-radius: 16px; padding: 28px 26px 22px;
+      border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 20px;
       transition: transform .25s, box-shadow .25s, border-color .25s;
     }
     .channel-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(44, 98, 151, .3); }
     .channel-icon {
-      width: 50px; height: 50px; border-radius: 14px; margin-bottom: 18px;
+      width: 46px; height: 46px; border-radius: 13px; margin-bottom: 16px;
       display: grid; place-items: center; color: #F3EEE4;
     }
-    .channel-icon svg { width: 24px; height: 24px; }
+    .channel-icon svg { width: 23px; height: 23px; }
     .icon-a { background: linear-gradient(135deg, #223E70, #13223F); }
     .icon-b { background: linear-gradient(135deg, #C9A467, #9C7136); color: #13223F; }
     .icon-c { background: linear-gradient(135deg, #2F5A75, #1B3A4E); }
-    .channel-card h3 { font-family: var(--serif); font-size: 1.22rem; font-weight: 600; color: var(--navy); }
+    .icon-d { background: linear-gradient(135deg, #E3B36B, #A8712F); color: #13223F; }
+    .channel-card h3 { font-family: var(--serif); font-size: 1.14rem; font-weight: 600; color: var(--navy); }
     .channel-handle { font-size: .82rem; color: var(--blue); font-weight: 500; margin-top: 2px; }
-    .channel-desc { margin-top: 10px; font-size: .9rem; color: var(--ink-soft); line-height: 1.75; flex: 1; }
+    .channel-desc { margin-top: 10px; font-size: .88rem; color: var(--ink-soft); line-height: 1.75; flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .tags span { font-size: .76rem; padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-soft); }
     .channel-link {
@@ -619,7 +630,16 @@
       .featured-sermon { grid-template-columns: 1fr; }
       .featured-action { border-left: none; padding-left: 0; border-top: 1px solid rgba(201, 164, 103, .25); padding-top: 22px; }
     }
-    @media (max-width: 900px) { .channel-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1120px) {
+      .channel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .channel-card { padding: 26px 24px 22px; }
+      .channel-card h3 { font-size: 1.2rem; }
+      .channel-desc { font-size: .9rem; }
+    }
+    @media (max-width: 620px) {
+      .channel-grid { grid-template-columns: 1fr; }
+      .channel-card { padding: 24px 22px 20px; }
+    }
 
     /* ---------- Giving (헌금 안내) ---------- */
     .giving { background: var(--white); border-top: 1px solid var(--line-soft); }
@@ -1036,7 +1056,7 @@
               <li><div class="row"><span>양산영락교회 주일예배</span><span class="tag time">주일 11:30</span></div></li>
               <li><div class="row"><span>순례자신학교회 주일예배 (공유교회)</span><span class="tag time">주일 09:00</span></div></li>
               <li><div class="row"><span>금요예배 · 경배와 찬양과 기도</span><span class="tag time">금 20:00</span></div></li>
-              <li><div class="row"><span>새벽기도회</span><span class="tag"><span class="tbd">[확인 후 입력]</span></span></div></li>
+              <li><a href="https://www.youtube.com/@dawn_meditation" target="_blank" rel="noopener"><span>새벽예배 · 유튜브 '새벽묵상' 채널로 대체</span><span class="tag">유튜브</span></a></li>
               <li><div class="row"><span>수요예배는 없습니다</span><span class="tag">안내</span></div></li>
             </ul>
           </div>
@@ -1047,6 +1067,7 @@
               <li><a href="https://www.youtube.com/@eterneljoy1898" target="_blank" rel="noopener"><span>양산영락교회 · 주일 설교와 1분 말씀</span><span class="tag">설교</span></a></li>
               <li><a href="https://www.youtube.com/@NeoBiblePraise" target="_blank" rel="noopener"><span>바이블 프레이즈 · 매일 시편 찬양</span><span class="tag">찬양</span></a></li>
               <li><a href="https://www.youtube.com/@firstgospel_kr" target="_blank" rel="noopener"><span>처음복음 · 신앙의 기초</span><span class="tag">신앙기초</span></a></li>
+              <li><a href="https://www.youtube.com/@dawn_meditation" target="_blank" rel="noopener"><span>새벽묵상 · 매일 아침 말씀과 기도</span><span class="tag">새벽</span></a></li>
             </ul>
           </div>
         </div>
@@ -1240,10 +1261,7 @@
           <p class="lead">2026년 12월부터 순례자신학교회와 예배 공간을 함께 나누는 공유교회로 모이고 있습니다.</p>
         </div>
 
-        <!--
-          [확인 후 입력] 새벽기도회 시간 안내
-          수요예배는 없음으로 정리되었습니다.
-        -->
+        <!-- 새벽예배는 2026-12-26 개설한 유튜브 ‘새벽묵상’(@dawn_meditation) 채널로 대체 · 수요예배는 없음 -->
         <div class="worship-grid">
           <article class="worship-card reveal">
             <div class="worship-icon" aria-hidden="true">
@@ -1291,20 +1309,24 @@
             <div class="worship-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/><path d="M17 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>
             </div>
-            <h3>새벽기도회</h3>
+            <h3>새벽예배 <span>유튜브 새벽묵상</span></h3>
             <dl class="worship-time">
               <div>
-                <dt>예배 시간</dt>
-                <dd><span class="tbd">[확인 후 입력]</span></dd>
+                <dt>예배 안내</dt>
+                <dd>매일 아침 유튜브 '새벽묵상' 대체</dd>
               </div>
             </dl>
-            <p class="worship-desc">새벽 첫 시간을 주님께 올려드리며 기도합니다.</p>
+            <p class="worship-desc">새벽 첫 시간을 주님께 올려드리며, 유튜브 '새벽묵상' 채널에서 말씀과 기도로 하루를 엽니다.</p>
+            <a class="worship-link" href="https://www.youtube.com/@dawn_meditation" target="_blank" rel="noopener">
+              새벽묵상 바로가기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </article>
         </div>
 
         <p class="worship-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
-          <span>예배 시간과 장소는 확인 후 이곳에 반영됩니다.</span>
+          <span>예배 시간·장소에 대한 문의는 교회(010-5818-9182)로 연락 주시면 안내해 드립니다.</span>
         </p>
       </div>
     </section>
@@ -1398,7 +1420,7 @@
         <div class="section-head">
           <p class="eyebrow">Sermon &amp; Praise · 말씀과 찬양</p>
           <h2 id="media-title">말씀과 찬양</h2>
-          <p class="lead">유튜브 채널에서 주일 설교와 묵상 찬양, 신앙의 기초를 만나 보세요.</p>
+          <p class="lead">유튜브 채널에서 주일 설교와 새벽묵상, 묵상 찬양, 신앙의 기초를 만나 보세요.</p>
         </div>
 
         <!-- 확인된 최근 설교: 2026-12-25 성탄절 《대면하시기 위해》(요한이서 1:1–13) -->
@@ -1459,6 +1481,20 @@
             <p class="channel-desc">기독교 신앙의 기초를 쇼츠로 쉽게 전합니다.</p>
             <div class="tags"><span>신앙 기초</span><span>쇼츠</span></div>
             <a class="channel-link" href="https://www.youtube.com/@firstgospel_kr" target="_blank" rel="noopener">
+              채널 방문하기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </article>
+
+          <article class="channel-card reveal">
+            <div class="channel-icon icon-d" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5h18"/><path d="M6.8 17.5a5.2 5.2 0 0 1 10.4 0"/><path d="M12 12.3V8.6"/><path d="M9.2 6.6 12 8.6l2.8-2"/><path d="M2.5 21h19"/></svg>
+            </div>
+            <h3>새벽묵상</h3>
+            <p class="channel-handle">@dawn_meditation</p>
+            <p class="channel-desc">매일 아침 말씀과 기도로 하루를 여는 새벽예배 채널입니다.</p>
+            <div class="tags"><span>새벽예배</span><span>매일 말씀</span></div>
+            <a class="channel-link" href="https://www.youtube.com/@dawn_meditation" target="_blank" rel="noopener">
               채널 방문하기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -1675,6 +1711,7 @@
             <li><a href="https://www.youtube.com/@eterneljoy1898" target="_blank" rel="noopener">양산영락교회 · 설교</a></li>
             <li><a href="https://www.youtube.com/@NeoBiblePraise" target="_blank" rel="noopener">바이블 프레이즈 · 찬양</a></li>
             <li><a href="https://www.youtube.com/@firstgospel_kr" target="_blank" rel="noopener">처음복음 · 신앙 기초</a></li>
+            <li><a href="https://www.youtube.com/@dawn_meditation" target="_blank" rel="noopener">새벽묵상 · 새벽예배</a></li>
           </ul>
         </div>
       </div>
